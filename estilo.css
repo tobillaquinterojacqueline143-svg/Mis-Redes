@@ -1,0 +1,125 @@
+/*este url es para importar otro tipo de fuente*/
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Nunito", sans-serif; /*este es el tipo de fuente nueva a utilizar*/
+    font-weight: 600;
+}
+
+.contenedor {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.botones {
+    display: flex;
+    flex-direction: column;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 20px 50px;
+    font-size: 1.5rem;
+    position: relative;
+    margin: 32px;
+}
+
+.btn-1 {
+    display: flex;
+    align-items: center;
+    background: rgb(89, 11, 235);
+    color: rgb(239, 237, 243);
+    border-radius: 50px;
+    transition: transform 0.3s ease;
+}
+
+.btn-1::after, .btn-1::before {
+    content: "";
+    position: absolute;
+    opacity: 0.3;
+    background: rgb(117, 85, 230);
+    border-radius: inherit;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+    transition: transform 0.3s ease;
+}
+
+.btn-1:hover {
+    transform: translate(-12px, -12px);
+}
+
+.btn-1:hover::after {
+    transform: translate(6px, 6px);
+}
+
+.btn-1:hover::before {
+    transform: translate(12px, 12px);
+}
+
+.btn-2 {
+    color: rgb(2, 0, 0); /* Establece el color del texto a un rojo muy oscuro, casi negro. */
+}
+
+.btn-2::after, .btn-2::before {
+    content: ""; /* Esencial para que los pseudoelementos se muestren. */
+    position: absolute; /* Permite posicionarlos con 'left' y 'bottom' con respecto a su padre (si el padre tiene 'position: relative'). */
+    border: 3px solid rgb(1, 1, 12); /* Define un borde sólido de 3px con un color azul muy oscuro. */
+    width: calc(100% - 6px); /* Calcula el ancho como el 100% del padre menos 6px (3px de cada lado para el borde). */
+    height: calc(100% - 6px); /* Calcula la altura como el 100% del padre menos 6px (3px de cada lado para el borde). */
+    left: 0; /* Posiciona el pseudoelemento a la izquierda del borde. */
+    bottom: 0; /* Posiciona el pseudoelemento en la parte inferior del borde. */
+    z-index: -1; /* Mueve el pseudoelemento detrás del contenido principal del botón. */
+    transition: transform 0.3s ease; /* Prepara una transición suave de 0.3 segundos para la propiedad 'transform'. Esto se usa típicamente para crear una animación al interactuar con el botón (por ejemplo, al hacer hover). */
+}
+
+.btn-2:hover::after {
+    transform: translate(-5px, -5px); /* Desplaza el pseudoelemento ::after 5px hacia la izquierda y 5px hacia arriba. */
+}
+
+.btn-2:hover::before {
+    transform: translate(5px, 5px); /* Desplaza el pseudoelemento ::before 5px hacia la derecha y 5px hacia abajo. */
+}
+
+.btn-3 {
+    color: #fff; /* Color del texto: blanco. */
+    border-radius: 40px; /* Esquinas muy redondeadas (forma de pastilla si el ancho es suficiente). */
+    box-shadow: 0 0 0 rgb(78, 40, 53), 0 0 0 rgba(223, 232, 235, 0.5); /* Sombra inicial con dos componentes: una oscura y otra más clara/transparente. */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Prepara una transición suave para las propiedades 'transform' y 'box-shadow'. */
+    overflow: hidden; /* Oculta cualquier contenido o pseudoelemento que se extienda fuera de los límites del botón (esencial para el efecto de "relleno"). */
+}
+
+.btn-3::after {
+    content: ""; /* Esencial para mostrar el pseudoelemento. */
+    width: 400px; /* Ancho muy grande para asegurar que cubre el botón al rotar/moverse. */
+    height: 400px; /* Altura muy grande. */
+    position: absolute; /* Permite posicionarlo con respecto al padre (`.btn-3`). */
+    top: -50px; /* Posición inicial: ligeramente fuera de los límites superiores. */
+    left: -100px; /* Posición inicial: fuera de los límites izquierdos. */
+    background: green; /* Color de fondo de respaldo. */
+    /* La línea siguiente define un gradiente de color muy específico, que incluye magenta, cian y amarillo/naranja, rotado -225 grados. */
+    background-image: linear-gradient(-225deg, #231557 0%, #44187a 29%, #ff1361 67%, #fff800 100%); 
+    z-index: -1; /* Mueve la capa de gradiente detrás del texto del botón. */
+    transition: transform 0.5s ease; /* Prepara una transición lenta y suave para la propiedad 'transform'. */
+}
+
+.btn-3:hover {
+    transform: translate(0, -6px); /* Desplaza el botón 6px hacia arriba (efecto "flotante"). */
+    /* Define una nueva y más prominente sombra al pasar el ratón (efecto "elevado"). */
+    box-shadow: 10px 10px 25px 0 rgba(16, 226, 253, 0.5), -10px 10px 25px 0 rgba(183, 0, 255, 0.7);
+}
+
+.btn-3:hover::after {
+    transform: rotate(150deg); /* Rota la capa de gradiente 150 grados. */
+}
+
